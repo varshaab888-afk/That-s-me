@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Space+Mono&display=swap');
+
+.font-sans { font-family: 'Space Grotesk', sans-serif; }
+.font-mono { font-family: 'Space Mono', sans-serif; }
+
+/* --- THEME VARIATION SCENARIOS --- */
+.theme-violet {
+    --bg-main: #020617;
+    --accent: #a78bfa;
+    --accent-dim: rgba(167, 139, 250, 0.1);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+.theme-emerald {
+    --bg-main: #09090b;
+    --accent: #34d399;
+    --accent-dim: rgba(52, 211, 153, 0.1);
+    --border: rgba(255, 255, 255, 0.05);
+}
+
+/* --- THEME DESIGN APPLICATIONS --- */
+.bg-space { background-color: var(--bg-main); }
+.accent-text { color: var(--accent); }
+.border-glass { border-color: var(--border); }
+.tag-bg { background-color: var(--accent-dim); }
+.bg-header { background-color: rgba(0, 0, 0, 0.2); }
+
+.accent-underline {
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--accent);
+}
+
+/* Dynamic Buttons */
+.theme-btn.active {
+    background-color: var(--accent);
+    color: #000000;
+    font-weight: bold;
+}
+.theme-btn:not(.active) {
+    color: #94a3b8;
+}
+
+/* --- CARD INTERACTIONS --- */
+.vault-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.03) 100%);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vault-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px -15px var(--accent);
+}
+
+/* Typing cursor effect */
+@keyframes blink {
+    50% { border-color: transparent }
+}
+#terminal-text::after {
+    content: '|';
+    animation: blink 0.7s step-end infinite;
+    color: var(--accent);
+}
